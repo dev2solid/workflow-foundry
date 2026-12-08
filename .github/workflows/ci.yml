@@ -1,0 +1,21 @@
+name: Tests and demo
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - run: python -m workflow_foundry demo --out runs/demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-${{ matrix.python }}
+          path: runs/demo/

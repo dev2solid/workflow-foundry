@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "load",
+      "op": "load",
+      "needs": [],
+      "params": {},
+      "max_attempts": 3,
+      "approval": false
+    },
+    {
+      "id": "filter",
+      "op": "filter",
+      "needs": [
+        "load"
+      ],
+      "params": {
+        "min_priority": 3
+      },
+      "max_attempts": 3,
+      "approval": false
+    },
+    {
+      "id": "summarize",
+      "op": "summarize",
+      "needs": [
+        "filter"
+      ],
+      "params": {
+        "fail_first": true
+      },
+      "max_attempts": 3,
+      "approval": false
+    },
+    {
+      "id": "draft",
+      "op": "draft",
+      "needs": [
+        "summarize"
+      ],
+      "params": {},
+      "max_attempts": 3,
+      "approval": false
+    },
+    {
+      "id": "publish",
+      "op": "publish",
+      "needs": [
+        "draft"
+      ],
+      "params": {},
+      "max_attempts": 3,
+      "approval": true
+    }
+  ]
+}
